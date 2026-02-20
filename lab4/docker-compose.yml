@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  # БД
+  db:
+    image: postgres:15
+    container_name: lab4-db
+    environment:
+      POSTGRES_DB: web_lab4
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+  # Бэк
+  backend:
+    build: ./backend
+    container_name: lab4-backend
+    ports:
+      - "8080:8080"
+      - "9990:9990"
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=web_lab4
+      - DB_USER=user
+      - DB_PASS=password
+    networks:
+      - app-network
+
+  # Фронт
+  frontend:
+    build: ./frontend
+    container_name: lab4-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+volumes:
+  db-data:
+
+networks:
+  app-network:
+    driver: bridge

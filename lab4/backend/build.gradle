@@ -1,0 +1,21 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group = 'ru.lab4'
+version = '1.0'
+
+repositories { mavenCentral() }
+
+dependencies {
+    // Jakarta EE API (предоставляется сервером WildFly)
+    compileOnly 'jakarta.platform:jakarta.jakartaee-web-api:10.0.0'
+    // Lombok для сокращения кода (геттеры/сеттеры)
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+    // Для хеширования паролей
+    implementation 'commons-codec:commons-codec:1.16.0'
+}
+
+targetCompatibility = JavaVersion.VERSION_17
